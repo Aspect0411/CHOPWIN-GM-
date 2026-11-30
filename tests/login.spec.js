@@ -59,4 +59,5 @@ test('Blank field validation', async ({ page, context }) => {
   await login.navigate();
   await login.openLoginForm();
   await login.requiredFieldBlank(credentials.password);
+  await expect(login.loginButton).toBeDisabled();
 });

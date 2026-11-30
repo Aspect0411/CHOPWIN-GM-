@@ -18,7 +18,8 @@ class LoginPage {
       });
 
       this.errorMessage = page.getByText('Invalid credentials');
-    } else {
+    } 
+    else {
       this.loginLink = page.getByRole('link', {
         name: 'Log in'
       });
@@ -144,8 +145,6 @@ class LoginPage {
   // REQUIRED FIELD VALIDATION
   async requiredFieldBlank(password) {
     await this.passwordInput.fill(password);
-
-    await expect(this.loginButton).toBeDisabled();
   }
 
   // CHECK IF LOGGED IN
